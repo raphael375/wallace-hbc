@@ -583,6 +583,8 @@ let currentTeam = null;
 let JOUEURS = [], GARDIENS = [], PHOTOS = {};
 function applyRoster(team) {
   currentTeam = team;
+  HALF_DURATION = (team === 'SENIORS' ? 30 : 25) * 60;
+  if (typeof chronoState !== 'undefined' && !chronoState.running && !(typeof match !== 'undefined' && match)) chronoState.remaining = HALF_DURATION;
   const r = ROSTERS[team];
   JOUEURS = r.joueurs;
   GARDIENS = JOUEURS.filter(j => j.gardien);
@@ -605,7 +607,7 @@ let multiplexInterval = null;
 let half = 1;
 let pollInterval = null, presenceId = null, presenceInterval = null;
 const VIEWERS_BOOST = 15;
-const HALF_DURATION = 25 * 60;
+let HALF_DURATION = 25 * 60;
 const chronoState = { remaining: HALF_DURATION, running: false, interval: null };
 let sanctionMode = false, sanctionType = 'yellow';
 
